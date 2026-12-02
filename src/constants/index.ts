@@ -4,5 +4,6 @@ export * from "./content";
 export * from "./icons";
 export * from "./logos";
 export * from "./qr";
+export * from "./seo";
 export * from "./texts";
 export * from "./ui";

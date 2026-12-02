@@ -1,4 +1,6 @@
 .icon {
   flex: none;
   display: block;
+  // Algunos glifos de Font Awesome se salen levemente del viewBox (p. ej. la caneca).
+  overflow: visible;
 }

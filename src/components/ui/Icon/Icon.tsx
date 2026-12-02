@@ -1,4 +1,4 @@
-import { ICON_VIEWBOX, ICONS, type IconName } from "@/constants";
+import { ICON_VIEWBOX, ICONS, type IconDef, type IconName } from "@/constants";
 import { cn } from "@/utils";
 
 interface IconProps {
@@ -8,14 +8,9 @@ interface IconProps {
   className?: string;
 }
 
-/** `.icon` — íconos de trazo inline (heredan `currentColor`). */
+/** `.icon` — íconos inline de trazo o relleno (heredan `currentColor`). */
 export function Icon({ name, size = 18, strokeWidth = 2, className }: IconProps) {
-  const def: {
-    paths?: string[];
-    circles?: Array<{ cx: number; cy: number; r: number }>;
-    rects?: Array<{ x: number; y: number; width: number; height: number; rx: number }>;
-    filled?: boolean;
-  } = ICONS[name];
+  const def: IconDef = ICONS[name];
   const paint = def.filled
     ? { fill: "currentColor" }
     : {
@@ -31,7 +26,7 @@ export function Icon({ name, size = 18, strokeWidth = 2, className }: IconProps)
       className={cn("icon", className)}
       width={size}
       height={size}
-      viewBox={ICON_VIEWBOX}
+      viewBox={def.viewBox ?? ICON_VIEWBOX}
       aria-hidden="true"
       focusable="false"
       {...paint}

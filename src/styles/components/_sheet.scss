@@ -7,6 +7,11 @@
   z-index: 60;
   background: var(--color-overlay);
   animation: fade-in 150ms ease;
+
+  // Radix espera a que termine la animación antes de desmontar.
+  &[data-state="closed"] {
+    animation: fade-out 200ms ease forwards;
+  }
 }
 
 .sheet {
@@ -32,6 +37,12 @@
     gap: $space-7;
     overflow: hidden;
     animation: slide-up 200ms ease;
+
+    // Parte de la posición actual: si se cerró arrastrando, continúa desde ahí.
+    &[data-state="closed"] {
+      animation: slide-down 200ms ease forwards;
+    }
+
     // El gesto de arrastre lo maneja JS; el navegador no debe desplazar la página.
     touch-action: none;
     user-select: none;
@@ -61,6 +72,10 @@
     width: $drawer-width;
     max-width: 100%;
     animation: slide-left 200ms ease;
+
+    &[data-state="closed"] {
+      animation: slide-right 200ms ease forwards;
+    }
   }
 
   // Asa visual del gesto; el área táctil real es toda la hoja.
@@ -176,6 +191,18 @@
 
 @keyframes slide-left {
   from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes slide-right {
+  to {
     transform: translateX(100%);
   }
 }

@@ -128,3 +128,11 @@ export const SLIDING_INDICATOR = {
     height: "--indicator-height",
   },
 } as const;
+
+/** Campos de texto que crecen con su contenido. */
+export const TEXT_FIELD = {
+  /** Saltos de línea que se eliminan en campos de una sola línea lógica (p. ej. URLs). */
+  lineBreaks: /[\r\n]+/g,
+  enterKey: "Enter",
+  autoHeight: "auto",
+} as const;

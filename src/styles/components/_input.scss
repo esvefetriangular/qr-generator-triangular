@@ -29,6 +29,16 @@
     min-height: 88px;
   }
 
+  // Crece con el contenido: de 1 a 4 líneas; desde ahí, scroll interno.
+  &.textarea.auto-grow {
+    resize: none;
+    min-height: 0;
+    max-height: $text-auto-grow-max;
+    overflow-y: auto;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
   &.bare {
     flex: 1;
     min-width: 0;

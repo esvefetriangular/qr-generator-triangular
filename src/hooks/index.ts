@@ -1,3 +1,4 @@
+export * from "./useAutoResize";
 export * from "./useDragToDismiss";
 export * from "./useDropZone";
 export * from "./useFontsReady";

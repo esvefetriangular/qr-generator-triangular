@@ -32,6 +32,9 @@ $font-size-2xl: 20px;
 $touch-target: 44px;
 $touch-target-lg: 48px;
 
+// Alto máximo de un campo que crece: 4 líneas de 24 px + relleno y borde.
+$text-auto-grow-max: 122px;
+
 $content-max-width: 1200px;
 $preview-width: 400px;
 $preview-card-max: 252px;

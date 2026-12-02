@@ -13,7 +13,7 @@ export const LOGO_PRESETS: ReadonlyArray<LogoPreset> = [
   { id: "dweb", name: "Dominus WEB", src: BRAND_ASSETS.dominusWeb },
 ];
 
-export const DEFAULT_LOGO_ID = "triangular";
+export const DEFAULT_LOGO_ID = "ia";
 
 /** Identificador del logo que sube el usuario. */
 export const CUSTOM_LOGO_ID = "custom";

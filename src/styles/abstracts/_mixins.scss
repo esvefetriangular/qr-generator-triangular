@@ -1,0 +1,68 @@
+@use "sass:map";
+@use "variables" as *;
+
+/// Media query por debajo del breakpoint dado.
+@mixin below($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@mixin reset-button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/// Etiqueta de campo.
+@mixin label-text {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+
+@mixin heading-font($size, $weight: 700) {
+  font-family: var(--font-heading-stack);
+  font-weight: $weight;
+  font-size: $size;
+}
+
+@mixin mono($size: $font-size-sm, $weight: 400) {
+  font-family: var(--font-mono-stack);
+  font-size: $size;
+  font-weight: $weight;
+  font-variant-numeric: tabular-nums;
+}
+
+/// Patrón de cuadros para representar transparencia.
+@mixin checker($size: 10px, $a: var(--color-line), $b: var(--color-surface)) {
+  background: repeating-conic-gradient(#{$a} 0 25%, #{$b} 0 50%) 0 0 / #{$size} #{$size};
+}
+
+/// Elemento seleccionado dentro de un control segmentado.
+@mixin raised {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 1px 3px var(--shadow-soft);
+}
+
+/// Anillo de selección de las muestras de color.
+@mixin selection-ring {
+  box-shadow:
+    0 0 0 2px var(--color-surface),
+    0 0 0 4px var(--color-brand);
+}
+
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,123 @@
+@use "../abstracts" as *;
+
+// .app-header / .app-header.hidden — sticky; se oculta al bajar y reaparece al subir.
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+  transition: transform $header-transition, box-shadow $header-transition;
+
+  &.hidden {
+    transform: translateY(-100%);
+  }
+
+  &:not(.hidden) {
+    box-shadow: 0 4px 16px rgb(20 20 20 / 6%);
+  }
+
+  &__stripe {
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-brand-red), var(--color-brand));
+  }
+
+  &__inner {
+    max-width: $content-max-width;
+    margin: 0 auto;
+    padding: $space-6 $space-11;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-7;
+
+    @include below("phone") {
+      padding: $space-4 $space-7;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: $space-8;
+    min-width: 0;
+
+    @include below("phone") {
+      gap: $space-5;
+    }
+  }
+
+  &__logo {
+    height: 68px;
+    width: auto;
+    display: block;
+
+    @include below("phone") {
+      display: none;
+    }
+  }
+
+  &__symbol {
+    display: none;
+    width: 36px;
+    height: 36px;
+
+    @include below("phone") {
+      display: block;
+    }
+  }
+
+  &__divider {
+    width: 1px;
+    height: 32px;
+    background: var(--color-line);
+  }
+
+  &__title {
+    @include heading-font($font-size-lg, 500);
+    @include ellipsis;
+  }
+}
+
+// .history-button — acceso a Recientes con contador.
+.history-button {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  min-height: $touch-target;
+  padding: 0 $space-5;
+  font-weight: 600;
+  font-size: $font-size-md;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  border-radius: $radius-md;
+  flex: none;
+
+  &:hover {
+    filter: brightness(0.96);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &__label {
+    @include below("narrow") {
+      display: none;
+    }
+  }
+
+  &__badge {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 $space-2;
+    border-radius: $radius-pill;
+    background: var(--color-ink);
+    color: var(--color-surface);
+    font-weight: 700;
+    font-size: $font-size-xs;
+    display: inline-grid;
+    place-items: center;
+  }
+}

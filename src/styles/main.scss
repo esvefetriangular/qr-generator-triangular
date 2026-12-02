@@ -1,0 +1,34 @@
+// Punto de entrada global. Cada bloque BEM vive en su propio parcial.
+
+// Base
+@use "base/root";
+@use "base/reset";
+@use "base/typography";
+@use "base/utilities";
+
+// Layout
+@use "layout/app";
+@use "layout/app-header";
+@use "layout/app-footer";
+@use "layout/workbench";
+
+// Componentes
+@use "components/icon";
+@use "components/button";
+@use "components/section-card";
+@use "components/field";
+@use "components/input";
+@use "components/select";
+@use "components/slider";
+@use "components/switch";
+@use "components/tabs";
+@use "components/callout";
+@use "components/tile";
+@use "components/segmented";
+@use "components/preview-panel";
+@use "components/status";
+@use "components/mobile-bar";
+@use "components/sheet";
+@use "components/history";
+@use "components/menu";
+@use "components/toast";

@@ -1,0 +1,74 @@
+@use "../abstracts" as *;
+
+// .select — Radix Select.
+.select {
+  &__trigger {
+    @include reset-button;
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    padding: 11px $space-5;
+    font-size: $font-size-input;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    border-radius: $radius-md;
+    text-align: left;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    color: var(--color-muted);
+  }
+
+  &__content {
+    z-index: 80;
+    min-width: var(--radix-select-trigger-width);
+    max-height: var(--radix-select-content-available-height);
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: $radius-lg;
+    box-shadow: var(--shadow-pop);
+    font-family: var(--font-body-stack);
+  }
+
+  &__viewport {
+    padding: $space-2;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    min-height: $touch-target;
+    padding: 0 $space-5;
+    border-radius: $radius-md;
+    font-size: $font-size-base;
+    color: var(--color-ink);
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+
+    &[data-highlighted] {
+      background: var(--color-brand-soft);
+    }
+
+    &[data-state="checked"] {
+      font-weight: 600;
+    }
+  }
+
+  &__indicator {
+    display: flex;
+    color: var(--color-brand);
+  }
+}

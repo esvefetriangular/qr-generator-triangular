@@ -1,0 +1,65 @@
+@use "../abstracts" as *;
+
+// .input / .input.mono / .input.textarea / .input.bare
+.input {
+  font: 400 #{$font-size-input} var(--font-body-stack);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-strong);
+  border-radius: $radius-md;
+  padding: $space-5 $space-6;
+  width: 100%;
+  min-height: $touch-target;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    color: var(--color-muted);
+    background: var(--color-surface-2);
+  }
+
+  &.mono {
+    font-family: var(--font-mono-stack);
+  }
+
+  &.textarea {
+    resize: vertical;
+    min-height: 88px;
+  }
+
+  &.bare {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: $font-size-base;
+    padding: 13px $space-5;
+  }
+}
+
+// .input-group — campo con sufijo fijo.
+.input-group {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-line-strong);
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: var(--color-surface);
+
+  &:focus-within {
+    @include focus-ring;
+  }
+
+  .input:focus-visible {
+    outline: none;
+  }
+
+  &__suffix {
+    @include mono($font-size-sm);
+    color: var(--color-muted);
+    padding: 0 $space-5;
+    white-space: nowrap;
+  }
+}

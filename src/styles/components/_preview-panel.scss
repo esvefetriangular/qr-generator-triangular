@@ -1,0 +1,117 @@
+@use "../abstracts" as *;
+
+// .preview-panel — columna de resultado (fija en escritorio, primero en tableta).
+.preview-panel {
+  flex: 0 1 $preview-width;
+  max-width: $preview-width;
+  min-width: 0;
+  margin-inline: auto;
+  position: sticky;
+  top: calc(var(--header-offset) + #{$space-11});
+  max-height: calc(100vh - var(--header-offset) - 48px);
+  transition: top $header-transition, max-height $header-transition;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: $radius-xl;
+  padding: $space-9;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  @include below("tablet") {
+    order: -1;
+    flex: 1 1 100%;
+    position: static;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+  }
+
+  &__desktop {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    @include below("phone") {
+      display: none;
+    }
+  }
+}
+
+// .qr-stage — tablero de transparencia.
+.qr-stage {
+  @include checker(16px, var(--color-checker-a), var(--color-checker-b));
+  border-radius: $radius-lg;
+  padding: $space-8;
+  display: flex;
+  justify-content: center;
+}
+
+// .qr-card / .qr-card.transparent
+.qr-card {
+  width: 100%;
+  max-width: $preview-card-max;
+  border-radius: $radius-sm;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+
+  &.dark {
+    background: var(--color-ink);
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  &__placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+}
+
+// .action-grid — descargas y copias.
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+}
+
+// .disclosure — "Opciones de descarga".
+.disclosure {
+  border-top: 1px solid var(--color-line);
+
+  &__trigger {
+    @include reset-button;
+    width: 100%;
+    min-height: $touch-target;
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding-top: $space-1;
+    font-weight: 600;
+    font-size: $font-size-md;
+    color: var(--color-ink);
+    text-align: left;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__summary {
+    margin-left: auto;
+    @include mono($font-size-sm, 500);
+    color: var(--color-muted);
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+    padding-top: $space-2;
+  }
+}

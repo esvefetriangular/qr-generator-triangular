@@ -1,0 +1,181 @@
+@use "../abstracts" as *;
+
+// .sheet-overlay + .sheet.bottom / .sheet.right — Radix Dialog.
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--color-overlay);
+  animation: fade-in 150ms ease;
+}
+
+.sheet {
+  position: fixed;
+  z-index: 70;
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font-body-stack);
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &.bottom {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 88vh;
+    border-radius: $radius-sheet $radius-sheet 0 0;
+    padding: $space-4 $space-7 calc(#{$space-11} + env(safe-area-inset-bottom, 0px));
+    gap: $space-7;
+    overflow: hidden;
+    animation: slide-up 200ms ease;
+    // El gesto de arrastre lo maneja JS; el navegador no debe desplazar la página.
+    touch-action: none;
+    user-select: none;
+    will-change: transform;
+  }
+
+  // Si el contenido no cabe, se desplaza dentro de .sheet__body.
+  &.bottom &__body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-height: 0;
+  }
+
+  &.bottom.scrollable &__body {
+    touch-action: pan-y;
+  }
+
+  &.bottom input,
+  &.bottom textarea {
+    user-select: text;
+  }
+
+  &.right {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: $drawer-width;
+    max-width: 100%;
+    animation: slide-left 200ms ease;
+  }
+
+  // Asa visual del gesto; el área táctil real es toda la hoja.
+  &__grabber {
+    width: 40px;
+    height: 5px;
+    border-radius: $radius-pill;
+    background: var(--color-line-strong);
+    align-self: center;
+    flex: none;
+    cursor: grab;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $space-5;
+  }
+
+  &.right &__header {
+    padding: $space-8 $space-9 $space-6;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  &__title {
+    @include heading-font($font-size-2xl);
+  }
+
+  &__description {
+    margin-top: 2px;
+    font-size: $font-size-sm;
+    color: var(--color-muted);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $space-7;
+  }
+
+  &.right &__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: $space-3 $space-5;
+    gap: $space-3;
+  }
+
+  &__footer {
+    border-top: 1px solid var(--color-line);
+    padding: $space-5 $space-9 calc(#{$space-5} + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+// .big-action — botones de dos líneas de la hoja de descarga.
+.big-action {
+  @include reset-button;
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+  min-height: 60px;
+  padding: 0 $space-7;
+  font-weight: 600;
+  font-size: $font-size-input;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-ink);
+  border-radius: $radius-lg;
+  text-align: left;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &.primary {
+    color: var(--color-surface);
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+
+    &:hover {
+      background: var(--color-brand-hover);
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  &__hint {
+    font-weight: 400;
+    font-size: $font-size-sm;
+    color: var(--color-muted);
+  }
+
+  &.primary &__hint {
+    color: inherit;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes slide-left {
+  from {
+    transform: translateX(100%);
+  }
+}

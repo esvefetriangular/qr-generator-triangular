@@ -1,0 +1,50 @@
+@use "../abstracts" as *;
+
+// .field — etiqueta + control + ayuda.
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  min-width: 0;
+
+  &.tall-label &__label {
+    min-height: $touch-target-lg;
+    display: flex;
+    align-items: center;
+  }
+
+  &__label {
+    @include label-text;
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  &__value {
+    @include mono($font-size-sm, 500);
+  }
+
+  &__hint {
+    font-size: $font-size-sm;
+    color: var(--color-muted);
+  }
+}
+
+// .field-row — campos en línea.
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-8 $space-11;
+  align-items: flex-start;
+
+  > .field {
+    flex: 1 1 200px;
+  }
+
+  > .field.wide {
+    flex: 2 1 260px;
+  }
+}

@@ -1,0 +1,18 @@
+@use "../abstracts" as *;
+
+.app-footer {
+  width: 100%;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: 0 $space-11 $space-12;
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  color: var(--color-muted);
+  font-size: $font-size-sm;
+
+  &__symbol {
+    width: 18px;
+    height: 18px;
+  }
+}

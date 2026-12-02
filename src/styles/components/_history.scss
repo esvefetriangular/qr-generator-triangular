@@ -1,0 +1,171 @@
+@use "../abstracts" as *;
+
+// .search — buscador de Recientes.
+.search {
+  position: relative;
+  padding: $space-2 $space-2 0;
+
+  &__icon {
+    position: absolute;
+    left: 20px;
+    top: 19px;
+    color: var(--color-muted);
+  }
+
+  &__input {
+    padding-left: 40px;
+  }
+}
+
+// .history-list
+.history-list {
+  display: flex;
+  flex-direction: column;
+
+  &__empty {
+    margin: $space-11 $space-3;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: $font-size-md;
+  }
+}
+
+// .history-item — fila de un código guardado.
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 0;
+  border-bottom: 1px solid var(--color-line-soft);
+
+  &__main {
+    @include reset-button;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: $space-5;
+    align-items: center;
+    padding: $space-1;
+    border-radius: $radius-md;
+    text-align: left;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__thumb {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--color-line);
+    border-radius: $radius-sm;
+    overflow: hidden;
+    background: var(--color-surface);
+    display: grid;
+    place-items: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name {
+    @include mono($font-size-md, 600);
+    @include ellipsis;
+  }
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $font-size-sm;
+    color: var(--color-ink-2);
+    min-width: 0;
+  }
+
+  &__ellipsis {
+    @include ellipsis;
+  }
+
+  &__meta {
+    font-size: $font-size-xs;
+    color: var(--color-muted);
+  }
+
+  &__actions {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+
+    @include below("small") {
+      display: none;
+    }
+  }
+
+  &__more {
+    display: none;
+    flex: none;
+
+    @include below("small") {
+      display: block;
+    }
+  }
+}
+
+// .empty-state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-4;
+  padding: 56px $space-11;
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+    display: grid;
+    place-items: center;
+  }
+
+  &__title {
+    margin-top: $space-1;
+    @include heading-font($font-size-lg);
+  }
+
+  &__body {
+    font-size: $font-size-md;
+    color: var(--color-muted);
+    max-width: 30ch;
+    margin-bottom: $space-3;
+  }
+}
+
+// .confirm-bar — confirmación en línea de "Borrar historial".
+.confirm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-4;
+
+  &__text {
+    flex: 1 1 180px;
+    font-size: $font-size-md;
+  }
+}

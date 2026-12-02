@@ -1,0 +1,150 @@
+@use "../abstracts" as *;
+
+// .tile-group.presets / .tile-group.styles — Radix RadioGroup.
+.tile-group {
+  display: grid;
+  gap: $space-4;
+
+  &.presets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    @include below("phone") {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &.styles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+// .tile.stacked / .tile.inline
+.tile {
+  @include reset-button;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  margin: 1px;
+  border-radius: $radius-lg;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: var(--color-brand);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[data-state="checked"] {
+    border: 2px solid var(--color-brand);
+    margin: 0;
+    background: var(--color-brand-soft);
+  }
+
+  &.stacked {
+    flex-direction: column;
+    gap: $space-3;
+    min-height: 96px;
+    padding: $space-5 $space-3;
+  }
+
+  &.inline {
+    gap: $space-4;
+    min-height: 56px;
+    padding: $space-3 $space-2;
+    font-size: $font-size-md;
+    color: var(--color-ink-2);
+    white-space: nowrap;
+
+    &[data-state="checked"] {
+      color: var(--color-ink);
+    }
+
+    @include below("phone") {
+      flex-direction: column;
+      gap: $space-1;
+      min-height: 72px;
+      padding: $space-3 2px;
+      font-size: $font-size-sm;
+    }
+
+    @include below("small") {
+      font-size: $font-size-xs;
+    }
+  }
+
+  &__media {
+    height: $touch-target;
+    display: grid;
+    place-items: center;
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  &.inline &__label {
+    font-size: inherit;
+  }
+}
+
+// .upload-tile — "Subir otro".
+.upload-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-3;
+  min-height: 96px;
+  padding: $space-5 $space-3;
+  border: 1.5px dashed var(--color-line-tile);
+  border-radius: $radius-lg;
+  background: var(--color-surface-2);
+  color: var(--color-muted);
+  font-weight: 600;
+  font-size: $font-size-sm;
+  cursor: pointer;
+  transition: border-color $transition-fast;
+
+  &:hover,
+  &.dragging {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+
+  &:focus-within {
+    @include focus-ring;
+  }
+}
+
+// .logo-mark / .logo-mark.monogram / .logo-mark.small
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+
+  &.monogram {
+    display: grid;
+    place-items: center;
+    border-radius: $radius-md;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line-tile);
+    color: var(--color-ink-2);
+    @include heading-font($font-size-md);
+    letter-spacing: 0.02em;
+  }
+
+  &.small {
+    width: 100%;
+    height: 100%;
+  }
+}

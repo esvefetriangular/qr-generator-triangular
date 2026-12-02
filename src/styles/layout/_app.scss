@@ -1,0 +1,31 @@
+@use "../abstracts" as *;
+
+// .app — página completa.
+// .app / .app.header-hidden — `--header-offset` deja espacio al header visible.
+.app {
+  --header-offset: #{$header-height};
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  @include below("phone") {
+    --header-offset: #{$header-height-phone};
+  }
+
+  &.header-hidden {
+    --header-offset: 0px;
+  }
+
+  &__main {
+    width: 100%;
+    max-width: $content-max-width;
+    margin: 0 auto;
+    padding: $space-12 $space-11 56px;
+    flex: 1;
+
+    @include below("phone") {
+      padding: $space-7 $space-7 $space-12;
+    }
+  }
+}

@@ -1,0 +1,84 @@
+@use "../abstracts" as *;
+
+// .tabs — Radix Tabs con lista segmentada.
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: $space-7;
+
+  &__list {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $space-2;
+    background: var(--color-bg);
+    padding: $space-1;
+    border-radius: $radius-md;
+
+    @include below("micro") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__trigger {
+    @include reset-button;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    min-height: $touch-target;
+    min-width: 0;
+    padding: 0 $space-1;
+    font-weight: 600;
+    font-size: $font-size-md;
+    white-space: nowrap;
+    color: var(--color-muted);
+    border-radius: $radius-sm;
+    transition: color $transition-slide;
+
+    @include below("phone") {
+      font-size: $font-size-sm;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &[data-state="active"] {
+      color: var(--color-ink);
+    }
+  }
+
+  // Fondo de la pestaña activa: se desliza y se ajusta a su ancho y alto.
+  &__indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: var(--indicator-width, 0);
+    height: var(--indicator-height, 0);
+    transform: translate(var(--indicator-x, 0), var(--indicator-y, 0));
+    border-radius: $radius-sm;
+    @include raised;
+    pointer-events: none;
+  }
+
+  .indicator-ready > &__indicator {
+    transition:
+      transform $transition-slide,
+      width $transition-slide,
+      height $transition-slide;
+  }
+
+  &__icon {
+    @include below("small") {
+      display: none;
+    }
+  }
+
+  &__panel:focus-visible {
+    @include focus-ring;
+    border-radius: $radius-md;
+  }
+}

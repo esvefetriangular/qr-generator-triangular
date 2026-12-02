@@ -1,0 +1,93 @@
+@use "../abstracts" as *;
+
+// .segmented / .segmented.cards — Radix RadioGroup con aspecto segmentado.
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-1;
+  background: var(--color-bg);
+  padding: $space-1;
+  border-radius: $radius-md;
+
+  &__item {
+    @include reset-button;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-4;
+    min-width: 0;
+    min-height: $touch-target-lg;
+    font-weight: 500;
+    font-size: $font-size-md;
+    line-height: 1.2;
+    color: var(--color-ink-3);
+    border-radius: $radius-sm;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &[data-state="checked"] {
+      @include raised;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__label {
+    font-weight: 700;
+  }
+
+  &__hint {
+    font-size: $font-size-xs;
+  }
+
+  // Tarjetas: muestra + texto alineado a la izquierda, anillo de marca al elegir.
+  &.cards {
+    gap: $space-2;
+  }
+
+  &.cards &__item {
+    justify-content: flex-start;
+    min-height: 56px;
+    padding: $space-3 $space-5;
+    color: var(--color-ink);
+    text-align: left;
+
+    &[data-state="checked"] {
+      background: var(--color-surface);
+      box-shadow: 0 0 0 2px var(--color-brand);
+    }
+  }
+
+  &.cards &__text {
+    align-items: flex-start;
+    line-height: 1.25;
+  }
+
+  &.cards &__hint {
+    color: var(--color-muted);
+  }
+}
+
+// .theme-chip — muestra de fondo + módulo del color del código.
+.theme-chip {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--color-line-tile);
+  display: grid;
+  place-items: center;
+
+  &__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+}

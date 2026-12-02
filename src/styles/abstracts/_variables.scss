@@ -1,0 +1,55 @@
+// Escalas de diseño (valores en tiempo de compilación).
+
+$space-1: 4px;
+$space-2: 6px;
+$space-3: 8px;
+$space-4: 10px;
+$space-5: 12px;
+$space-6: 14px;
+$space-7: 16px;
+$space-8: 18px;
+$space-9: 20px;
+$space-10: 22px;
+$space-11: 24px;
+$space-12: 32px;
+
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 12px;
+$radius-xl: 14px;
+$radius-sheet: 20px;
+$radius-pill: 999px;
+
+$font-size-xs: 12px;
+$font-size-sm: 13px;
+$font-size-md: 14px;
+$font-size-base: 15px;
+$font-size-input: 16px;
+$font-size-lg: 17px;
+$font-size-xl: 18px;
+$font-size-2xl: 20px;
+
+$touch-target: 44px;
+$touch-target-lg: 48px;
+
+$content-max-width: 1200px;
+$preview-width: 400px;
+$preview-card-max: 252px;
+$drawer-width: 440px;
+
+// Alto del header (franja 3 px + relleno + logo) para desplazar lo que también es sticky.
+$header-height: 100px;
+$header-height-phone: 68px;
+$header-transition: 250ms ease;
+
+$breakpoints: (
+  "tablet": 900px,
+  "phone": 600px,
+  "small": 480px,
+  "narrow": 420px,
+  "tiny": 340px,
+  "micro": 290px,
+);
+
+$transition-fast: 150ms ease;
+$transition-slide: 260ms cubic-bezier(0.32, 0.72, 0, 1);

@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+.callout {
+  display: flex;
+  gap: $space-4;
+  align-items: flex-start;
+  background: var(--color-brand-soft);
+  border-radius: $radius-md;
+  padding: $space-5 $space-6;
+
+  &__icon {
+    color: var(--color-brand);
+    margin-top: 2px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: $font-size-md;
+    line-height: 1.45;
+  }
+
+  &__title {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  &__body {
+    color: var(--color-ink-2);
+  }
+}

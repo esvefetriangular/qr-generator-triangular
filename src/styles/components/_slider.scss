@@ -1,0 +1,42 @@
+@use "../abstracts" as *;
+
+// .slider — Radix Slider (área táctil de 44 px).
+.slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: $touch-target;
+  touch-action: none;
+  user-select: none;
+
+  &__track {
+    position: relative;
+    flex: 1;
+    height: 4px;
+    border-radius: $radius-pill;
+    background: var(--color-line-strong);
+  }
+
+  &__range {
+    position: absolute;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-brand);
+  }
+
+  &__thumb {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-brand);
+    border: 3px solid var(--color-surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+    cursor: grab;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

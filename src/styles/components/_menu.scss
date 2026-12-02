@@ -1,0 +1,35 @@
+@use "../abstracts" as *;
+
+// .menu — Radix DropdownMenu.
+.menu {
+  z-index: 80;
+  min-width: 220px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: $radius-xl;
+  box-shadow: var(--shadow-pop);
+  padding: $space-2;
+  font-family: var(--font-body-stack);
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $space-5;
+    min-height: $touch-target-lg;
+    padding: 0 $space-5;
+    font-weight: 500;
+    font-size: $font-size-base;
+    color: var(--color-ink);
+    border-radius: $radius-md;
+    cursor: pointer;
+    outline: none;
+
+    &[data-highlighted] {
+      background: var(--color-bg);
+    }
+
+    &.danger {
+      color: var(--color-danger);
+    }
+  }
+}

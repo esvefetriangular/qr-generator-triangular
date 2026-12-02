@@ -1,0 +1,66 @@
+@use "../abstracts" as *;
+
+// .status.ok / .status.warn — Radix Collapsible con detalles.
+.status {
+  --status-bg: var(--color-ok-bg);
+  --status-ink: var(--color-ok-ink);
+
+  border-radius: $radius-md;
+  padding: 0 $space-2 0 $space-5;
+  background: var(--status-bg);
+
+  &.warn {
+    --status-bg: var(--color-warn-bg);
+    --status-ink: var(--color-warn-ink);
+  }
+
+  &__trigger {
+    @include reset-button;
+    width: 100%;
+    min-height: $touch-target;
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    font-weight: 600;
+    font-size: $font-size-md;
+    color: var(--status-ink);
+    text-align: left;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__toggle {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    font-weight: 500;
+    font-size: $font-size-sm;
+  }
+
+  &__trigger[data-state="open"] .chevron {
+    transform: rotate(180deg);
+  }
+
+  &__checks {
+    padding: 0 0 $space-5 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: $font-size-sm;
+    color: var(--color-ink-2);
+  }
+
+  &__check {
+    &.warn {
+      color: var(--color-warn-ink);
+    }
+
+    &.note {
+      margin-top: $space-2;
+      color: var(--color-ink);
+    }
+  }
+}

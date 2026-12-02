@@ -1,0 +1,37 @@
+// Tokens de marca Triangular.
+:root {
+  --color-brand: #993399;
+  --color-brand-hover: #7a297a;
+  --color-brand-soft: #f8eef8;
+  --color-brand-red: #ff3333;
+  --color-ink: #141414;
+  --color-ink-2: #3a3a42;
+  --color-ink-3: #4a4a52;
+  --color-muted: #5c5c66;
+  --color-bg: #f3f3f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #fafafb;
+  --color-line: #e3e3e8;
+  --color-line-soft: #efeff2;
+  --color-line-strong: #d4d4dc;
+  --color-line-tile: #c9c9d2;
+  --color-switch-off: #8e8e99;
+  --color-ok-bg: #f2f9f5;
+  --color-ok-ink: #17603d;
+  --color-warn-bg: #fdf1e2;
+  --color-warn-ink: #7a3d00;
+  --color-danger: #b3261e;
+  --color-toast-check: #7fe0ad;
+  --color-checker-a: #ececf0;
+  --color-checker-b: #f7f7f9;
+  --color-overlay: rgb(20 20 20 / 45%);
+  --shadow-soft: rgb(20 20 20 / 12%);
+  --shadow-card: 0 1px 2px rgb(20 20 20 / 6%), 0 8px 24px rgb(20 20 20 / 8%);
+  --shadow-pop: 0 10px 30px rgb(20 20 20 / 15%);
+
+  --font-body-stack: var(--font-body), "Avenir Next", "Avenir", system-ui, sans-serif;
+  --font-heading-stack: var(--font-heading), var(--font-body-stack);
+  --font-mono-stack: var(--font-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  color-scheme: light;
+}

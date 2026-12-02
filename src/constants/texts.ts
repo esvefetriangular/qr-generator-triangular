@@ -18,7 +18,7 @@ export const HEADER_TEXTS = {
 } as const;
 
 export const FOOTER_TEXTS = {
-  note: "Herramienta desarrollada por el equipo de Triangular",
+  note: "© 2026 - Triangular",
 } as const;
 
 export const SECTION_TEXTS = {

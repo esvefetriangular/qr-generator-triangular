@@ -6,13 +6,15 @@
   margin: 0 auto;
   padding: 0 $space-11 $space-12;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: $space-4;
+  gap: $space-3;
   color: var(--color-muted);
   font-size: $font-size-sm;
+  text-align: center;
 
   &__symbol {
-    width: 18px;
-    height: 18px;
+    width: 32px;
+    height: 32px;
   }
 }

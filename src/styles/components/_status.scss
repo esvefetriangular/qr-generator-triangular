@@ -14,6 +14,16 @@
     --status-ink: var(--color-warn-ink);
   }
 
+  &.error {
+    --status-bg: var(--color-danger-bg);
+    --status-ink: var(--color-danger-ink);
+  }
+
+  &.idle {
+    --status-bg: var(--color-idle-bg);
+    --status-ink: var(--color-ink-2);
+  }
+
   &__trigger {
     @include reset-button;
     width: 100%;
@@ -56,6 +66,10 @@
   &__check {
     &.warn {
       color: var(--color-warn-ink);
+    }
+
+    &.error {
+      color: var(--color-danger-ink);
     }
 
     &.note {

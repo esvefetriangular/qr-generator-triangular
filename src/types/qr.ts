@@ -1,8 +1,10 @@
 import type {
   BACKGROUND_MODES,
   CHECK_TONES,
+  CONTENT_STATES,
   CONTENT_TYPES,
   FILL_TONES,
+  ISSUE_CODES,
   MODULE_STYLES,
   SHAPE_KINDS,
   WIFI_SECURITY,
@@ -147,4 +149,30 @@ export interface QrRender {
 
 export interface QrResult extends QrRender {
   status: QrStatus;
+  /** El contenido es válido pero no cabe en un QR. */
+  tooLong: boolean;
 }
+
+/** Campos editables del paso 1. */
+export type ContentField = Exclude<keyof QrContent, "type">;
+
+export type ContentState = ValueOf<typeof CONTENT_STATES>;
+
+/** Un error o advertencia de un campo del paso 1. */
+export interface ContentIssue {
+  /** `null` cuando no corresponde a un campo concreto. */
+  field: ContentField | null;
+  message: string;
+  /** Permite ofrecer una corrección rápida (p. ej. agregar https://). */
+  code?: ValueOf<typeof ISSUE_CODES>;
+}
+
+export interface ContentValidation {
+  state: ContentState;
+  errors: ContentIssue[];
+  /** Errores que ya se muestran (no los del campo que se está escribiendo). */
+  visibleErrors: ContentIssue[];
+  warnings: ContentIssue[];
+}
+
+export type FieldErrors = Partial<Record<ContentField, ContentIssue>>;

@@ -1,9 +1,12 @@
 @use "../abstracts" as *;
 
 // .app — página completa.
-// .app / .app.header-hidden — `--header-offset` deja espacio al header visible.
+// .app / .app.header-hidden — `--header-offset` deja espacio al header visible;
+// `--steps-offset` suma la barra de pasos pegada debajo.
 .app {
   --header-offset: #{$header-height};
+  --steps-height: #{$steps-height};
+  --steps-offset: calc(var(--header-offset) + var(--steps-height));
 
   min-height: 100vh;
   display: flex;
@@ -11,6 +14,7 @@
 
   @include below("phone") {
     --header-offset: #{$header-height-phone};
+    --steps-height: #{$steps-height-phone};
   }
 
   &.header-hidden {
@@ -27,5 +31,15 @@
     @include below("phone") {
       padding: $space-7 $space-7 $space-12;
     }
+  }
+}
+
+// Destinos de la barra de pasos: quedan visibles bajo el header y la barra.
+.section-card,
+.preview-panel__desktop {
+  scroll-margin-top: calc(var(--steps-offset) + #{$space-7});
+
+  &:focus {
+    outline: none;
   }
 }

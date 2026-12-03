@@ -12,4 +12,6 @@ export * from "./useQrCode";
 export * from "./useQrExport";
 export * from "./useQrSettings";
 export * from "./useSlidingIndicator";
+export * from "./useStepTracker";
 export * from "./useToast";
+export * from "./useTypingField";

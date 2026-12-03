@@ -7,8 +7,8 @@
   min-width: 0;
   margin-inline: auto;
   position: sticky;
-  top: calc(var(--header-offset) + #{$space-11});
-  max-height: calc(100vh - var(--header-offset) - 48px);
+  top: calc(var(--steps-offset) + #{$space-11});
+  max-height: calc(100vh - var(--steps-offset) - 48px);
   transition: top $header-transition, max-height $header-transition;
   overflow-y: auto;
   background: var(--color-surface);
@@ -32,10 +32,16 @@
     display: flex;
     flex-direction: column;
     gap: $space-4;
+    border-radius: $radius-md;
 
     @include below("phone") {
       display: none;
     }
+  }
+
+  &__blocked {
+    font-size: $font-size-sm;
+    color: var(--color-muted);
   }
 }
 
@@ -70,6 +76,58 @@
   &__placeholder {
     width: 100%;
     aspect-ratio: 1;
+  }
+}
+
+// .qr-empty.error / .qr-empty.idle — en lugar del código cuando no se puede generar.
+.qr-empty {
+  width: 100%;
+  max-width: $preview-card-max;
+  aspect-ratio: 1;
+  border-radius: $radius-sm;
+  padding: $space-7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-3;
+  text-align: center;
+  background: var(--color-surface);
+  border: 2px dashed var(--color-line-tile);
+  color: var(--color-muted);
+
+  &.error {
+    background: var(--color-danger-bg);
+    border: 2px solid var(--color-danger);
+    color: var(--color-danger-ink);
+  }
+
+  &__icon {
+    flex: none;
+  }
+
+  &.error &__icon {
+    color: var(--color-danger);
+  }
+
+  &__title {
+    font-weight: 700;
+    font-size: $font-size-md;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  &.error &__title {
+    color: var(--color-danger-ink);
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    line-height: 1.4;
+  }
+
+  &__action {
+    margin-top: $space-2;
   }
 }
 

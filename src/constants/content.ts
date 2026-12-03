@@ -1,6 +1,6 @@
 import { CONTENT_TEXTS } from "./texts";
 import type { IconName } from "./icons";
-import type { ContentType, QrContent, SelectOption, WifiSecurity } from "@/types/qr";
+import type { ContentField, ContentType, QrContent, SelectOption, WifiSecurity } from "@/types/qr";
 
 export const CONTENT_TYPES = {
   link: "link",
@@ -42,7 +42,7 @@ export const DEFAULT_CONTENT: QrContent = {
   whatsappNumber: "+57 300 000 0000",
   whatsappMessage: "Hola, quiero más información",
   wifiSsid: "IASAS",
-  wifiPassword: "",
+  wifiPassword: "12345678",
   wifiSecurity: WIFI_SECURITY.wpa,
   text: "Tecnología que conecta, tecnología con sentido",
 };
@@ -63,6 +63,12 @@ export const PAYLOAD_FORMATS = {
   nonDigits: /\D/g,
 } as const;
 
+/** Clave del tipo dentro de `QrContent` (el resto son campos). */
+export const CONTENT_TYPE_KEY = "type";
+
+/** Sufijo del mensaje de error de un campo (`aria-describedby`). */
+export const FIELD_ERROR_SUFFIX = "-error";
+
 export const INPUT_IDS = {
   url: "qr-url",
   whatsappNumber: "qr-whatsapp-number",
@@ -82,3 +88,27 @@ export const INPUT_IDS = {
   preview: "qr-preview",
   downloadOptions: "qr-download-options",
 } as const;
+
+/** Destino de cada paso de la barra (en orden): las tarjetas y el bloque de descarga. */
+export const STEP_TARGET_IDS = ["paso-contenido", "paso-logo", "paso-estilo", "paso-descarga"] as const;
+
+export const STEPS_NAV_ID = "pasos";
+
+/** Control de cada campo del paso 1 (para llevar el foco al que tiene el error). */
+export const FIELD_INPUT_IDS = {
+  url: INPUT_IDS.url,
+  whatsappNumber: INPUT_IDS.whatsappNumber,
+  whatsappMessage: INPUT_IDS.whatsappMessage,
+  wifiSsid: INPUT_IDS.wifiSsid,
+  wifiPassword: INPUT_IDS.wifiPassword,
+  wifiSecurity: INPUT_IDS.wifiSecurity,
+  text: INPUT_IDS.text,
+} as const satisfies Record<ContentField, string>;
+
+/** Campo principal de cada tipo (destino de "Ir al campo" cuando el contenido no cabe). */
+export const MAIN_FIELDS = {
+  link: "url",
+  whatsapp: "whatsappNumber",
+  wifi: "wifiSsid",
+  text: "text",
+} as const satisfies Record<ContentType, ContentField>;

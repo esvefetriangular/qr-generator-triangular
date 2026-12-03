@@ -33,7 +33,9 @@ export async function loadPresetLogo(preset: LogoPreset): Promise<LogoAsset> {
     ? await fetchAsDataUrl(preset.src)
     : createMonogramDataUrl(preset.monogram ?? preset.name);
   const image = await loadImage(src);
-  return { id: preset.id, name: preset.name, image, src, monogram: preset.monogram };
+  // Los logos de marca son de un solo color; los monogramas no se tiñen.
+  const monochrome = Boolean(preset.src);
+  return { id: preset.id, name: preset.name, image, src, monogram: preset.monogram, monochrome };
 }
 
 export async function loadLogoFromSource(id: string, name: string, src: string): Promise<LogoAsset> {

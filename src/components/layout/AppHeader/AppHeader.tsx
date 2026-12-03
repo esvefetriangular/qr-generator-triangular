@@ -8,12 +8,14 @@ interface AppHeaderProps {
   onOpenHistory: () => void;
   /** `.app-header.hidden` lo saca de la vista al bajar. */
   hidden?: boolean;
+  /** `.app-header.raised` — sombra cuando hay contenido pasando por debajo. */
+  raised?: boolean;
 }
 
 /** `.app-header` — sticky: se oculta al bajar y reaparece al subir. */
-export function AppHeader({ historyCount, onOpenHistory, hidden = false }: AppHeaderProps) {
+export function AppHeader({ historyCount, onOpenHistory, hidden = false, raised = false }: AppHeaderProps) {
   return (
-    <header className={cn("app-header", hidden && "hidden")}>
+    <header className={cn("app-header", hidden && "hidden", raised && "raised")}>
       <div className="app-header__stripe" aria-hidden="true" />
       <div className="app-header__inner">
         <div className="app-header__brand">

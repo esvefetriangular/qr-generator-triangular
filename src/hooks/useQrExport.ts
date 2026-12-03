@@ -31,7 +31,11 @@ export function resolveFileName(settings: QrSettings): string {
 export function createHistoryEntry(settings: QrSettings, logo: LogoAsset | null): HistoryEntry {
   const thumb = generateQr(settings, logo, { width: HISTORY.thumbnailSize });
   const keepCustom =
-    logo && logo.id === settings.logoId && !logo.monogram && logo.src.length <= HISTORY.maxCustomLogoLength;
+    logo &&
+    logo.id === settings.logoId &&
+    !logo.monogram &&
+    !logo.monochrome &&
+    logo.src.length <= HISTORY.maxCustomLogoLength;
   return {
     id: String(Date.now()),
     name: resolveFileName(settings),

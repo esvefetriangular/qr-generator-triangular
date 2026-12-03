@@ -26,6 +26,16 @@ export function addRoundRect(
   context.closePath();
 }
 
+/** Devuelve una copia de la imagen, del tamaño indicado, pintada de un solo color. */
+export function tintImage(image: CanvasImageSource, width: number, height: number, color: string) {
+  const { canvas, context } = createCanvas(Math.max(1, Math.round(width)), Math.max(1, Math.round(height)));
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  context.globalCompositeOperation = CANVAS.sourceIn;
+  context.fillStyle = color;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
 export function canvasToBlob(canvas: HTMLCanvasElement, type: string): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error(type))), type);

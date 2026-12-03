@@ -13,4 +13,6 @@ export interface LogoAsset {
   /** Data URL, para incrustarlo en el SVG exportado. */
   src: string;
   monogram?: string;
+  /** Logo de un solo color: se pinta del color del código (negro o blanco según el fondo). */
+  monochrome?: boolean;
 }

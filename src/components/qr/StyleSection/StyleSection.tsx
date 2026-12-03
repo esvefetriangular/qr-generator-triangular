@@ -1,4 +1,4 @@
-import { SECTION_TEXTS } from "@/constants";
+import { SECTION_TEXTS, STEP_TARGET_IDS } from "@/constants";
 import { FieldRow, SectionCard } from "@/components/ui";
 import type { UpdateSetting } from "@/hooks";
 import type { QrSettings } from "@/types/qr";
@@ -15,7 +15,7 @@ interface StyleSectionProps {
 /** Paso 3 — forma, fondo, margen y texto. */
 export function StyleSection({ settings, updateSetting }: StyleSectionProps) {
   return (
-    <SectionCard step={3} title={SECTION_TEXTS.style}>
+    <SectionCard id={STEP_TARGET_IDS[2]} step={3} title={SECTION_TEXTS.style}>
       <ModuleStylePicker
         value={settings.moduleStyle}
         onChange={(value) => updateSetting("moduleStyle", value)}

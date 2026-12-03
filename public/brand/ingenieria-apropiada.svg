@@ -1,6 +1,7 @@
 <svg width="353" height="512" viewBox="0 0 269 390" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect width="269" height="390" fill="url(#pattern0_339_1710)"/>
+<rect width="269" height="390" fill="url(#pattern0_339_1710)" filter="url(#to-black)"/>
 <defs>
+<filter id="to-black" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
 <pattern id="pattern0_339_1710" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image0_339_1710" transform="matrix(0.00215983 0 0 0.0014881 -0.473002 -0.261905)"/>
 </pattern>

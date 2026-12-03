@@ -23,6 +23,10 @@ export const BUTTON_COLORS = {
 export const STATUS_TONES = {
   ok: "ok",
   warn: "warn",
+  /** El contenido tiene errores: no hay código. */
+  error: "error",
+  /** Falta contenido o se está escribiendo. */
+  idle: "idle",
 } as const;
 
 export const SIDES = {

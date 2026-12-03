@@ -53,6 +53,12 @@ export function analyzeQr({ matrix, colors, hasLogo, darkBackground }: AnalysisI
   };
 }
 
-export function warnStatus(title: string, text: string): QrStatus {
-  return { tone: STATUS_TONES.warn, title, checks: [{ tone: CHECK_TONES.warn, text }] };
+/** Sin código todavía: falta contenido o se está escribiendo. */
+export function idleStatus(): QrStatus {
+  return { tone: STATUS_TONES.idle, title: STATUS_TEXTS.waiting, checks: [] };
+}
+
+/** El contenido no sirve: no se genera el código. */
+export function errorStatus(title: string, messages: string[]): QrStatus {
+  return { tone: STATUS_TONES.error, title, checks: messages.map((text) => ({ tone: CHECK_TONES.error, text })) };
 }

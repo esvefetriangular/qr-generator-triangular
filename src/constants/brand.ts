@@ -10,6 +10,8 @@ export const BRAND_ASSETS = {
   dominusPos: "/brand/dominus-pos.svg",
   dominusWeb: "/brand/dominus-web.svg",
   symbol: "/brand/triangular-symbol.svg",
+  /** Versión en negro para el logo del QR. */
+  symbolBlack: "/brand/triangular-symbol-black.svg",
   logoAlt: HEADER_TEXTS.logoAlt,
   symbolAlt: HEADER_TEXTS.symbolAlt,
 } as const;

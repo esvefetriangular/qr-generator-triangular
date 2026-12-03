@@ -1,0 +1,35 @@
+@use "../abstracts" as *;
+
+// .page-intro — título y propósito de la herramienta, bajo el header.
+.page-intro {
+  background: var(--color-surface);
+
+  &__inner {
+    max-width: $content-max-width;
+    margin: 0 auto;
+    padding: $space-1 $space-11 $space-11;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    @include below("phone") {
+      padding: $space-1 $space-7 $space-8;
+    }
+  }
+
+  &__title {
+    @include heading-font($font-size-intro);
+    line-height: 1.2;
+    color: var(--color-ink);
+
+    @include below("phone") {
+      font-size: $font-size-intro-phone;
+    }
+  }
+
+  &__text {
+    max-width: $intro-text-max-width;
+    font-size: $font-size-input;
+    color: var(--color-ink-2);
+  }
+}

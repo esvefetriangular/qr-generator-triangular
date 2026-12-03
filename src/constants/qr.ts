@@ -127,5 +127,6 @@ export const FILL_TONES = {
 export const CHECK_TONES = {
   info: "info",
   warn: "warn",
+  error: "error",
 } as const;
 

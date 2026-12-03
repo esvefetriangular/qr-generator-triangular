@@ -28,6 +28,8 @@ export const SVG = {
   preserveAspectRatio: "xMidYMid meet",
   evenOdd: "evenodd",
   textAnchor: "middle",
+  /** Filtro que pinta el logo de un solo color. */
+  logoTintId: "logo-tint",
 } as const;
 
 export const DOM_ELEMENTS = {
@@ -42,6 +44,8 @@ export const CANVAS = {
   textBaseline: "middle",
   alphabetic: "alphabetic",
   evenOdd: "evenodd",
+  /** Conserva la forma (alfa) de lo ya dibujado y la rellena con un color. */
+  sourceIn: "source-in",
 } as const;
 
 /** Variables CSS donde next/font publica cada familia. */
@@ -60,6 +64,7 @@ export const DOM_EVENTS = {
   paste: "paste",
   storage: "storage",
   scroll: "scroll",
+  resize: "resize",
   click: "click",
   pointerDown: "pointerdown",
   pointerMove: "pointermove",
@@ -115,6 +120,35 @@ export const SHEET_DRAG = {
   bodySelector: ".sheet__body",
 } as const;
 
+/** Barra de pasos: qué paso está activo según el scroll. */
+export const STEP_TRACKING = {
+  /** Una sección cuenta como activa cuando su borde superior pasa esta distancia bajo la barra (px). */
+  activationOffset: 80,
+  /** Tras un clic, el scroll suave no cambia el paso durante este tiempo (ms). */
+  lockMs: 900,
+  /** Cerca del final de la página (px) se activa el último paso. */
+  bottomTolerance: 8,
+  /** Valor de `aria-current` del paso activo. */
+  current: "step",
+  /** Variable CSS con lo que se encoge la barra al pegarse (se devuelve como margen). */
+  collapseVar: "--steps-collapse",
+  /** Header sticky bajo el que se pega la barra. */
+  headerSelector: ".app-header",
+  /** Alto de la barra ya pegada (variable CSS definida en `.app`). */
+  stepsHeightVar: "--steps-height",
+  /** Aire entre la barra y el inicio de la sección (px, igual a `$space-7`). */
+  scrollGap: 16,
+  /** Clase que resalta la sección elegida al llegar a ella. */
+  spotlightClass: "spotlight",
+  /** Duración del resaltado (debe coincidir con la animación `spotlight`). */
+  spotlightMs: 1600,
+} as const;
+
+/** "Ir al campo": centra el control con error y le da el foco. */
+export const FIELD_FOCUS = {
+  scrollBlock: "center",
+} as const;
+
 /** Indicador que se desliza bajo la opción activa de un control segmentado. */
 export const SLIDING_INDICATOR = {
   activeSelector: '[data-state="active"]',
@@ -127,6 +161,63 @@ export const SLIDING_INDICATOR = {
     width: "--indicator-width",
     height: "--indicator-height",
   },
+} as const;
+
+/** Validación del campo de enlace. */
+export const URL_RULES = {
+  /** Protocolos que abren una página web al escanear. */
+  protocols: ["http:", "https:"],
+  defaultProtocol: "https://",
+  /** Empieza con un esquema (`algo:`); si no, se asume que falta `https://`. */
+  scheme: /^[a-z][a-z\d+.-]*:/i,
+  whitespace: /\s/,
+  /**
+   * Dominio completo: etiquetas no vacías separadas por puntos y una
+   * extensión de al menos 2 letras (p. ej. `.co`, `.com`, `xn--` para acentos).
+   * Rechaza `iapropiada`, `iapropiada.` y `.com`.
+   */
+  domain: /^(?!-)[a-z\d-]{1,63}(?<!-)(\.(?!-)[a-z\d-]{1,63}(?<!-))*\.([a-z]{2,63}|xn--[a-z\d-]{1,59})$/i,
+  ipv4: /^(\d{1,3}\.){3}\d{1,3}$/,
+  localhost: "localhost",
+} as const;
+
+/** Reglas del paso 1: límites que generan errores o advertencias. */
+export const CONTENT_RULES = {
+  /** Tras dejar de escribir este tiempo (ms) se muestran los errores del campo. */
+  typingDelayMs: 1000,
+  urlLongWarning: 80,
+  insecureProtocol: "http:",
+  leadingSlashes: /^\/+/,
+  phoneAllowed: /^[\d\s+()\-.]+$/,
+  phonePrefix: "+",
+  phoneMinDigits: 10,
+  phoneMaxDigits: 15,
+  messageLongWarning: 200,
+  ssidMaxLength: 32,
+  wpaMinPassword: 8,
+  textLongWarning: 300,
+} as const;
+
+/** Estados del contenido del paso 1. */
+export const CONTENT_STATES = {
+  /** Falta lo mínimo para generar el código. */
+  empty: "empty",
+  /** Hay errores, pero solo en el campo que se está escribiendo. */
+  pending: "pending",
+  error: "error",
+  ready: "ready",
+} as const;
+
+/** Códigos de problema con una corrección rápida en la interfaz. */
+export const ISSUE_CODES = {
+  missingProtocol: "missingProtocol",
+} as const;
+
+export const URL_STATUS = {
+  valid: "valid",
+  empty: "empty",
+  missingProtocol: "missingProtocol",
+  invalid: "invalid",
 } as const;
 
 /** Campos de texto que crecen con su contenido. */

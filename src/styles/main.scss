@@ -9,6 +9,7 @@
 // Layout
 @use "layout/app";
 @use "layout/app-header";
+@use "layout/page-intro";
 @use "layout/app-footer";
 @use "layout/workbench";
 
@@ -16,6 +17,7 @@
 @use "components/icon";
 @use "components/button";
 @use "components/section-card";
+@use "components/steps-nav";
 @use "components/field";
 @use "components/input";
 @use "components/select";
@@ -32,3 +34,4 @@
 @use "components/history";
 @use "components/menu";
 @use "components/toast";
+@use "components/spotlight";

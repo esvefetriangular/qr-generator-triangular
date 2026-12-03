@@ -5,7 +5,7 @@ import type { LogoPreset } from "@/types/logo";
 export const LOGO_PRESETS: ReadonlyArray<LogoPreset> = [
   { id: "ia", name: "Ingeniería Apropiada", src: BRAND_ASSETS.ingenieriaApropiada },
   { id: "grupo-ia", name: "Grupo IA", src: BRAND_ASSETS.grupoIa },
-  { id: "triangular", name: "Triangular", src: BRAND_ASSETS.symbol },
+  { id: "triangular", name: "Triangular", src: BRAND_ASSETS.symbolBlack },
   { id: "eurekia", name: "Eurekia", src: BRAND_ASSETS.eurekia },
   { id: "sapians", name: "Sapians", src: BRAND_ASSETS.sapians },
   { id: "dominus", name: "Dominus", src: BRAND_ASSETS.dominus },

@@ -50,6 +50,8 @@ export function renderQrToSvg(
   colors: QrColors,
   logoSrc: string | null,
   captionFont: string,
+  /** Color con el que se pinta el logo; `null` lo deja con sus colores. */
+  logoTint: string | null = null,
 ): string {
   const { width, height } = scene;
   const pixelHeight = Math.round((pixelWidth * height) / width);
@@ -58,9 +60,14 @@ export function renderQrToSvg(
   const background = colors.background
     ? `<rect width="${n(width)}" height="${n(height)}" fill="${colors.background}"/>`
     : "";
+  const hasLogo = Boolean(scene.logo && logoSrc);
+  const tint =
+    hasLogo && logoTint
+      ? `<defs><filter id="${SVG.logoTintId}" color-interpolation-filters="sRGB"><feFlood flood-color="${logoTint}"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>`
+      : "";
   const logo =
     scene.logo && logoSrc
-      ? `<image href="${logoSrc}" x="${n(scene.logo.x)}" y="${n(scene.logo.y)}" width="${n(scene.logo.width)}" height="${n(scene.logo.height)}" preserveAspectRatio="${SVG.preserveAspectRatio}"/>`
+      ? `<image href="${logoSrc}" x="${n(scene.logo.x)}" y="${n(scene.logo.y)}" width="${n(scene.logo.width)}" height="${n(scene.logo.height)}" preserveAspectRatio="${SVG.preserveAspectRatio}"${tint ? ` filter="url(#${SVG.logoTintId})"` : ""}/>`
       : "";
   const caption = scene.caption
     ? `<text x="${n(scene.caption.x)}" y="${n(scene.caption.y)}" text-anchor="${SVG.textAnchor}" dominant-baseline="middle" font-family="${escapeXml(captionFont)}" font-weight="${CAPTION_GEOMETRY.fontWeight}" font-size="${n(scene.caption.fontSize)}" letter-spacing="${n(scene.caption.letterSpacing)}" fill="${colors.caption}">${escapeXml(scene.caption.text)}</text>`
@@ -68,6 +75,7 @@ export function renderQrToSvg(
 
   return [
     `<svg xmlns="${SVG.namespace}" viewBox="0 0 ${n(width)} ${n(height)}" width="${pixelWidth}" height="${pixelHeight}" shape-rendering="${SVG.shapeRendering}">`,
+    tint,
     background,
     `<g fill="${colors.foreground}">${shapes}${backdrop}</g>`,
     logo,

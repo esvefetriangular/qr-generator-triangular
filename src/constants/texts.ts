@@ -10,11 +10,32 @@ export const METADATA_TEXTS = {
 } as const;
 
 export const HEADER_TEXTS = {
-  logoAlt: "Triangular — Resignificación estratégica",
+  logoAlt: "Triangular",
   symbolAlt: "Triangular",
   title: "Generador de QR",
   history: "Recientes",
   historyAria: (count: number) => `Recientes, ${count} códigos guardados`,
+} as const;
+
+/** Encabezado de la página, bajo el header. */
+export const INTRO_TEXTS = {
+  title: "Crea códigos QR",
+  text: "Esta herramienta genera códigos QR listos para imprimir o compartir. Sigue los pasos en orden.",
+} as const;
+
+/** Barra de pasos fija al hacer scroll. */
+export const STEPS_TEXTS = {
+  aria: "Pasos",
+  items: [
+    { label: "Contenido", hint: "Elige qué hará el código y escribe los datos." },
+    { label: "Logo", hint: "Escoge la marca del centro o sube otra imagen." },
+    { label: "Estilo", hint: "Forma de los puntos y fondo blanco u oscuro." },
+    { label: "Descarga", hint: "Revisa la vista previa y descarga en PNG o SVG." },
+  ],
+  errorMark: "!",
+  errorHint: "Hay un error: revisa el contenido.",
+  itemAria: (step: number, label: string, hasError: boolean) =>
+    `Paso ${step}: ${label}${hasError ? ", tiene un error" : ""}`,
 } as const;
 
 export const FOOTER_TEXTS = {
@@ -57,6 +78,7 @@ export const CONTENT_TEXTS = {
   },
   linkLabel: "Enlace",
   linkHint: "Entre más corto el enlace, más grandes los módulos y más fácil de escanear.",
+  linkFix: "Agregar https://",
   whatsappNumber: "Número con indicativo",
   whatsappMessage: "Mensaje inicial (opcional)",
   wifiSsid: "Nombre de la red",
@@ -104,6 +126,40 @@ export const STYLE_TEXTS = {
 export const PREVIEW_TEXTS = {
   imageAlt: "Código QR de vista previa",
   details: "Detalles",
+  errorTitle: "Este código no funcionaría",
+  moreErrors: (count: number) => ` Hay ${count} ${count === 1 ? "problema" : "problemas"} más en el paso 1.`,
+  fixField: "Ir al campo",
+  pendingTitle: "Termina de escribir…",
+  pendingText: "Revisaremos los datos cuando dejes de escribir.",
+  emptyText: "El código aparecerá aquí en cuanto completes el paso 1.",
+  emptyTitles: {
+    link: "Escribe un enlace para ver tu código",
+    whatsapp: "Escribe el número de WhatsApp",
+    wifi: "Escribe el nombre y la contraseña de la red",
+    text: "Escribe el texto del código",
+  },
+} as const;
+
+/** Mensajes de validación del paso 1 (errores bloquean el QR; advertencias no). */
+export const VALIDATION_TEXTS = {
+  urlSpaces: "El enlace no puede tener espacios. Revisa que lo hayas copiado completo.",
+  urlProtocol: (suggestion: string) => `El enlace debe empezar por https://, por ejemplo ${suggestion}`,
+  urlDomain: "Al enlace le falta el dominio completo, por ejemplo https://tusitio.com",
+  urlHttp: "El enlace usa http://. Si la página tiene https://, úsalo para que el celular no la marque como insegura.",
+  urlLong: (length: number) =>
+    `Enlace largo (${length} caracteres): el código queda denso. Usa un acortador o imprímelo de al menos 3 cm.`,
+  phoneChars: "El número solo puede tener dígitos, espacios y el signo +.",
+  phonePrefix: "Agrega el indicativo del país al inicio, por ejemplo +57 300 000 0000.",
+  phoneShort: "Al número le faltan dígitos: con el indicativo debe tener al menos 10.",
+  phoneLong: "El número tiene demasiados dígitos. Revisa que el indicativo no esté repetido.",
+  messageLong: "Mensaje largo: el código queda denso. Déjalo en una o dos frases.",
+  ssidEmpty: "Escribe el nombre exacto de la red, tal como aparece en el celular.",
+  ssidLong: "El nombre de una red Wi‑Fi tiene máximo 32 caracteres.",
+  passwordEmpty: "Escribe la contraseña o elige «Sin contraseña» en Seguridad.",
+  passwordShort: "Las contraseñas WPA/WPA2 tienen al menos 8 caracteres.",
+  wepOld: "WEP es un tipo de seguridad antiguo; algunos celulares nuevos no se conectan con él.",
+  textLong: (length: number) =>
+    `Texto largo (${length} caracteres): el código queda denso. Imprímelo de al menos 4 cm.`,
 } as const;
 
 export const STATUS_TEXTS = {
@@ -112,6 +168,9 @@ export const STATUS_TEXTS = {
   empty: "Escribe un enlace, número, red o texto para generar el QR.",
   tooLongTitle: "Contenido demasiado largo",
   tooLong: "El contenido es demasiado largo para un QR. Acórtalo o usa un acortador de URL propio.",
+  fixContent: "Corrige el contenido para descargar",
+  waiting: "Esperando el contenido",
+  readyWithWarnings: (count: number) => `Listo, con ${count} ${count === 1 ? "advertencia" : "advertencias"}`,
   darkTitle: "Listo · prueba el fondo oscuro",
   darkBackground:
     "Fondo oscuro: el código va en blanco (invertido) y algunos lectores antiguos no lo reconocen. Pruébalo con varios celulares; para imprimir, el fondo blanco es lo más seguro.",
@@ -139,6 +198,8 @@ export const EXPORT_TEXTS = {
   resolution: "Resolución",
   fileName: "Nombre del archivo",
   fileExtensions: ".png / .svg",
+  blockedByError: "Corrige el error del paso 1 para descargar.",
+  blockedByEmpty: "Completa el paso 1 para descargar.",
   pngHint: "Para redes, WhatsApp e impresión",
   svgHint: "Vectorial, para imprenta y diseño",
   sheetTitle: "Descargar",

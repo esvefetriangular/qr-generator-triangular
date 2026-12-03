@@ -1,0 +1,27 @@
+@use "../abstracts" as *;
+
+// .spotlight — resalta la sección a la que lleva un paso (anillo que se desvanece).
+.spotlight {
+  animation: spotlight $spotlight-duration ease-out both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    outline: 3px solid var(--color-brand);
+    outline-offset: 4px;
+  }
+}
+
+@keyframes spotlight {
+  0%,
+  45% {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 10px var(--color-brand-soft);
+  }
+
+  100% {
+    outline: 3px solid transparent;
+    outline-offset: 8px;
+    box-shadow: 0 0 0 10px transparent;
+  }
+}

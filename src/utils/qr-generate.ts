@@ -1,7 +1,8 @@
 import { BACKGROUND_MODES, COLOR_THEMES, MIME_TYPES, STATUS_TEXTS } from "@/constants";
 import type { LogoAsset } from "@/types/logo";
 import type { QrColors, QrResult, QrSettings } from "@/types/qr";
-import { analyzeQr, warnStatus } from "./qr-analysis";
+import { canEncode } from "./content-validation";
+import { analyzeQr, errorStatus, idleStatus } from "./qr-analysis";
 import { renderQrToCanvas } from "./qr-canvas";
 import { buildQrMatrix, QrContentTooLongError } from "./qr-matrix";
 import { buildQrPayload } from "./qr-payload";
@@ -30,9 +31,10 @@ export function generateQr(
   logo: LogoAsset | null,
   { width = settings.resolution, rasterize = true }: GenerateOptions = {},
 ): QrResult {
-  const payload = buildQrPayload(settings.content);
+  // Con el paso 1 incompleto o con errores no se genera un código que no funcionaría.
+  const payload = canEncode(settings.content) ? buildQrPayload(settings.content) : "";
   if (!payload) {
-    return { ...EMPTY_RENDER, status: warnStatus(STATUS_TEXTS.emptyTitle, STATUS_TEXTS.empty) };
+    return { ...EMPTY_RENDER, status: idleStatus(), tooLong: false };
   }
 
   const activeLogo = settings.showLogo ? logo : null;
@@ -48,7 +50,7 @@ export function generateQr(
     });
   } catch (error) {
     if (error instanceof QrContentTooLongError) {
-      return { ...EMPTY_RENDER, status: warnStatus(STATUS_TEXTS.tooLongTitle, STATUS_TEXTS.tooLong) };
+      return { ...EMPTY_RENDER, status: errorStatus(STATUS_TEXTS.tooLongTitle, [STATUS_TEXTS.tooLong]), tooLong: true };
     }
     throw error;
   }
@@ -59,14 +61,17 @@ export function generateQr(
     logoBackground: settings.logoBackground,
     caption,
   });
+  // Los logos de marca toman el color del código: negro en fondo blanco, blanco en fondo oscuro.
+  const logoTint = activeLogo?.monochrome ? colors.foreground : null;
   const canvas = rasterize
-    ? renderQrToCanvas(scene, width, colors, activeLogo?.image ?? null)
+    ? renderQrToCanvas(scene, width, colors, activeLogo?.image ?? null, logoTint)
     : null;
 
   return {
     canvas,
     pngUrl: canvas?.toDataURL(MIME_TYPES.png) ?? null,
-    svg: renderQrToSvg(scene, width, colors, activeLogo?.src ?? null, getFontFamily("heading")),
+    svg: renderQrToSvg(scene, width, colors, activeLogo?.src ?? null, getFontFamily("heading"), logoTint),
+    tooLong: false,
     status: analyzeQr({
       matrix,
       colors,

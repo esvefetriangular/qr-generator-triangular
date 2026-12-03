@@ -31,6 +31,34 @@
     font-size: $font-size-sm;
     color: var(--color-muted);
   }
+
+  &__error {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: $space-2 $space-3;
+    font-size: $font-size-sm;
+    line-height: $error-line-height;
+    color: var(--color-danger);
+
+    .button {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+
+  &__error-icon {
+    // Centra el ícono con la primera línea del texto.
+    margin-top: calc((#{$font-size-sm} * #{$error-line-height} - 16px) / 2);
+  }
+
+  &__error-text {
+    min-width: 0;
+  }
+
+  &.invalid .input {
+    border-color: var(--color-danger);
+  }
 }
 
 // .field-row — campos en línea.

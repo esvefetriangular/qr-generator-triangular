@@ -38,12 +38,25 @@ $text-auto-grow-max: 122px;
 $content-max-width: 1200px;
 $preview-width: 400px;
 $preview-card-max: 252px;
+// Debe coincidir con STEP_TRACKING.spotlightMs.
+$spotlight-duration: 1600ms;
+$error-line-height: 1.4;
 $drawer-width: 440px;
 
 // Alto del header (franja 3 px + relleno + logo) para desplazar lo que también es sticky.
 $header-height: 100px;
 $header-height-phone: 68px;
 $header-transition: 250ms ease;
+
+// Alto de la barra de pasos cuando está pegada arriba (para sticky y anclas).
+$steps-height: 65px;
+$steps-height-phone: 82px;
+$steps-transition: 150ms ease;
+
+// Encabezado de la página.
+$font-size-intro: 32px;
+$font-size-intro-phone: 26px;
+$intro-text-max-width: 760px;
 
 $breakpoints: (
   "tablet": 900px,

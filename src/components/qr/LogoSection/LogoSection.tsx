@@ -1,4 +1,4 @@
-import { INPUT_IDS, LOGO_SIZE_RANGE, LOGO_TEXTS, SECTION_TEXTS, UNITS } from "@/constants";
+import { INPUT_IDS, LOGO_SIZE_RANGE, LOGO_TEXTS, SECTION_TEXTS, STEP_TARGET_IDS, UNITS } from "@/constants";
 import { Field, SectionCard, Slider, Switch } from "@/components/ui";
 import type { UpdateSetting } from "@/hooks";
 import type { LogoAsset } from "@/types/logo";
@@ -18,6 +18,7 @@ interface LogoSectionProps {
 export function LogoSection({ settings, updateSetting, custom, error, onFile }: LogoSectionProps) {
   return (
     <SectionCard
+      id={STEP_TARGET_IDS[1]}
       step={2}
       title={SECTION_TEXTS.logo}
       action={

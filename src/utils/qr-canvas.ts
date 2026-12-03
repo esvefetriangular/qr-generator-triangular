@@ -1,6 +1,6 @@
 import { CANVAS, CAPTION_GEOMETRY, SHAPE_KINDS } from "@/constants";
 import type { CaptionPlacement, QrColors, QrScene, SceneShape } from "@/types/qr";
-import { addRoundRect, createCanvas } from "./canvas";
+import { addRoundRect, createCanvas, tintImage } from "./canvas";
 import { getFontFamily } from "./fonts";
 
 type Box = { x: number; y: number; width: number; height: number; radius: number };
@@ -68,6 +68,8 @@ export function renderQrToCanvas(
   width: number,
   colors: QrColors,
   logo: HTMLImageElement | null,
+  /** Color con el que se pinta el logo; `null` lo deja con sus colores. */
+  logoTint: string | null = null,
 ): HTMLCanvasElement {
   const unit = width / scene.width;
   const { canvas, context } = createCanvas(width, Math.round(scene.height * unit));
@@ -81,7 +83,8 @@ export function renderQrToCanvas(
   if (scene.logoBackdrop) drawShape(context, scene.logoBackdrop, unit, colors);
   if (scene.logo && logo) {
     const { x, y, width: w, height: h } = scene.logo;
-    context.drawImage(logo, x * unit, y * unit, w * unit, h * unit);
+    const source = logoTint ? tintImage(logo, w * unit, h * unit, logoTint) : logo;
+    context.drawImage(source, x * unit, y * unit, w * unit, h * unit);
   }
   if (scene.caption) drawCaption(context, scene.caption, unit, colors.caption);
 

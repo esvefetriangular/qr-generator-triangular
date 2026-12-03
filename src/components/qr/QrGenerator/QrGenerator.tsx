@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import {
+  BACKGROUND_MODES,
   CONTENT_TYPE_KEY,
   CUSTOM_LOGO_ID,
   FIELD_INPUT_IDS,
@@ -155,6 +156,8 @@ export function QrGenerator() {
       <DownloadSheet
         open={sheetOpen}
         onOpenChange={setSheetOpen}
+        previewSrc={result.pngUrl}
+        dark={settings.background === BACKGROUND_MODES.dark}
         resolution={settings.resolution}
         fileName={settings.fileName ?? exporter.fileName}
         onResolutionChange={(value) => updateSetting("resolution", value)}

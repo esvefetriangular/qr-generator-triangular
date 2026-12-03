@@ -1,4 +1,5 @@
-import { BUTTON_VARIANTS, EXPORT_TEXTS, INPUT_IDS, SIDES } from "@/constants";
+/* eslint-disable @next/next/no-img-element -- PNG generado en el navegador como data URL */
+import { BUTTON_VARIANTS, EXPORT_TEXTS, INPUT_IDS, PREVIEW_TEXTS, SIDES } from "@/constants";
 import { Button, Icon, Sheet } from "@/components/ui";
 import { cn } from "@/utils";
 import { FileNameField } from "../shared/FileNameField";
@@ -8,6 +9,10 @@ import type { ExportActions } from "../PreviewPanel/DesktopActions";
 interface DownloadSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Código tal como se va a descargar. */
+  previewSrc: string | null;
+  /** Tema de fondo oscuro (`.qr-card.dark`). */
+  dark: boolean;
   resolution: number;
   fileName: string;
   onResolutionChange: (value: number) => void;
@@ -39,6 +44,8 @@ function BigAction({ title, hint, primary = false, onClick }: BigActionProps) {
 export function DownloadSheet({
   open,
   onOpenChange,
+  previewSrc,
+  dark,
   resolution,
   fileName,
   onResolutionChange,
@@ -58,6 +65,13 @@ export function DownloadSheet({
       title={EXPORT_TEXTS.sheetTitle}
       ariaLabel={EXPORT_TEXTS.sheetAria}
     >
+      {previewSrc && (
+        <div className="sheet-preview">
+          <div className={cn("qr-card", dark && "dark")}>
+            <img className="qr-card__image" src={previewSrc} alt={PREVIEW_TEXTS.imageAlt} />
+          </div>
+        </div>
+      )}
       <FileNameField id={INPUT_IDS.sheetFileName} value={fileName} onChange={onFileNameChange} />
       <ResolutionPicker value={resolution} onChange={onResolutionChange} />
       <BigAction primary title={EXPORT_TEXTS.downloadPng} hint={EXPORT_TEXTS.pngHint} onClick={run(actions.downloadPng)} />

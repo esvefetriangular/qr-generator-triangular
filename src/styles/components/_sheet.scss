@@ -206,3 +206,16 @@
     transform: translateX(100%);
   }
 }
+
+// .sheet-preview — el código arriba de la hoja de descarga, para verlo antes de descargar.
+.sheet-preview {
+  @include checker(12px, var(--color-checker-a), var(--color-checker-b));
+  border-radius: $radius-lg;
+  padding: $space-6;
+  display: flex;
+  justify-content: center;
+
+  .qr-card {
+    max-width: $sheet-preview-max;
+  }
+}

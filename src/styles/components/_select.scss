@@ -72,3 +72,29 @@
     color: var(--color-brand);
   }
 }
+
+// .country — bandera + nombre + indicativo (selector de WhatsApp).
+.country {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  white-space: nowrap;
+
+  &__flag {
+    width: 22px;
+    height: auto;
+    flex: none;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+
+  &__dial {
+    @include mono($font-size-sm, 500);
+    color: var(--color-muted);
+  }
+
+  &__name + &__dial {
+    margin-left: auto;
+    padding-left: $space-3;
+  }
+}

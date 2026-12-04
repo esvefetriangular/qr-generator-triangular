@@ -87,7 +87,8 @@ export const CONTENT_TEXTS = {
   linkLabel: "Enlace",
   linkHint: "Entre más corto el enlace, más grandes los módulos y más fácil de escanear.",
   linkFix: "Agregar https://",
-  whatsappNumber: "Número con indicativo",
+  whatsappCountry: "Indicativo",
+  whatsappNumber: "Número",
   whatsappMessage: "Mensaje inicial (opcional)",
   wifiSsid: "Nombre de la red",
   wifiPassword: "Contraseña",
@@ -148,6 +149,14 @@ export const PREVIEW_TEXTS = {
   },
 } as const;
 
+/** Países del indicativo de WhatsApp. */
+export const COUNTRY_TEXTS = {
+  CO: "Colombia",
+  DO: "República Dominicana",
+  PA: "Panamá",
+  GT: "Guatemala",
+} as const;
+
 /** Mensajes de validación del paso 1 (errores bloquean el QR; advertencias no). */
 export const VALIDATION_TEXTS = {
   urlSpaces: "El enlace no puede tener espacios. Revisa que lo hayas copiado completo.",
@@ -156,10 +165,10 @@ export const VALIDATION_TEXTS = {
   urlHttp: "El enlace usa http://. Si la página tiene https://, úsalo para que el celular no la marque como insegura.",
   urlLong: (length: number) =>
     `Enlace largo (${length} caracteres): el código queda denso. Usa un acortador o imprímelo de al menos 3 cm.`,
-  phoneChars: "El número solo puede tener dígitos, espacios y el signo +.",
-  phonePrefix: "Agrega el indicativo del país al inicio, por ejemplo +57 300 000 0000.",
-  phoneShort: "Al número le faltan dígitos: con el indicativo debe tener al menos 10.",
-  phoneLong: "El número tiene demasiados dígitos. Revisa que el indicativo no esté repetido.",
+  phoneShort: (country: string, digits: number) =>
+    `Al número le faltan dígitos: en ${country} tiene ${digits}, sin el indicativo.`,
+  phoneLong: (country: string, digits: number) =>
+    `El número tiene demasiados dígitos: en ${country} tiene ${digits}, sin el indicativo.`,
   messageLong: "Mensaje largo: el código queda denso. Déjalo en una o dos frases.",
   ssidEmpty: "Escribe el nombre exacto de la red, tal como aparece en el celular.",
   ssidLong: "El nombre de una red Wi‑Fi tiene máximo 32 caracteres.",

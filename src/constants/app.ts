@@ -178,7 +178,8 @@ export const URL_RULES = {
    * extensión de al menos 2 letras (p. ej. `.co`, `.com`, `xn--` para acentos).
    * Rechaza `iapropiada`, `iapropiada.` y `.com`.
    */
-  domain: /^(?!-)[a-z\d-]{1,63}(?<!-)(\.(?!-)[a-z\d-]{1,63}(?<!-))*\.([a-z]{2,63}|xn--[a-z\d-]{1,59})$/i,
+  domain:
+    /^(?!-)[a-z\d-]{1,63}(?<!-)(\.(?!-)[a-z\d-]{1,63}(?<!-))*\.([a-z]{2,63}|xn--[a-z\d-]{1,59})$/i,
   ipv4: /^(\d{1,3}\.){3}\d{1,3}$/,
   localhost: "localhost",
 } as const;
@@ -190,10 +191,8 @@ export const CONTENT_RULES = {
   urlLongWarning: 80,
   insecureProtocol: "http:",
   leadingSlashes: /^\/+/,
-  phoneAllowed: /^[\d\s+()\-.]+$/,
-  phonePrefix: "+",
-  phoneMinDigits: 10,
-  phoneMaxDigits: 15,
+  /** Solo dígitos en la máscara del número. */
+  phoneMaskReplacement: { _: /\d/ },
   messageLongWarning: 200,
   ssidMaxLength: 32,
   wpaMinPassword: 8,

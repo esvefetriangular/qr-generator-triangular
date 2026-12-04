@@ -19,3 +19,4 @@ export * from "./url";
 export * from "./content-validation";
 export * from "./qr-view";
 export * from "./field";
+export * from "./phone";

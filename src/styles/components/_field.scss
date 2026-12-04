@@ -76,3 +76,12 @@
     flex: 2 1 260px;
   }
 }
+
+// .phone-field — indicativo (con bandera) + número, en una sola fila.
+.phone-field {
+  flex: 1 1 300px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: $space-3;
+  align-items: start;
+}

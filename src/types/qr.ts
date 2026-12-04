@@ -6,6 +6,7 @@ import type {
   FILL_TONES,
   ISSUE_CODES,
   MODULE_STYLES,
+  PHONE_COUNTRIES,
   SHAPE_KINDS,
   WIFI_SECURITY,
 } from "@/constants";
@@ -16,6 +17,8 @@ type ValueOf<T> = T[keyof T];
 export type ModuleStyle = ValueOf<typeof MODULE_STYLES>;
 export type ContentType = ValueOf<typeof CONTENT_TYPES>;
 export type WifiSecurity = ValueOf<typeof WIFI_SECURITY>;
+/** Código ISO del país del indicativo de WhatsApp. */
+export type PhoneCountry = keyof typeof PHONE_COUNTRIES;
 export type BackgroundMode = ValueOf<typeof BACKGROUND_MODES>;
 export type FillTone = ValueOf<typeof FILL_TONES>;
 export type StatusTone = ValueOf<typeof STATUS_TONES>;
@@ -30,6 +33,8 @@ export interface SelectOption<T extends string> {
 export interface QrContent {
   type: ContentType;
   url: string;
+  whatsappCountry: PhoneCountry;
+  /** Número nacional, sin el indicativo. */
   whatsappNumber: string;
   whatsappMessage: string;
   wifiSsid: string;

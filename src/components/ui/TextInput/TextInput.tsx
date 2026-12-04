@@ -1,7 +1,8 @@
-import type { InputHTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { cn } from "@/utils";
 
-interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
+/** Acepta `ref` (React 19), p. ej. para enganchar una máscara. */
+interface TextInputProps extends ComponentPropsWithRef<"input"> {
   /** Tipografía monoespaciada para URLs, números y nombres de archivo. */
   mono?: boolean;
   /** Texto fijo pegado a la derecha (p. ej. ".png / .svg"). */

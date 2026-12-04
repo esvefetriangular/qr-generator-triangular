@@ -5,7 +5,7 @@ import { BACKGROUND_MODES, COLOR_THEMES, FILE_EXTENSIONS, MIME_TYPES, TOAST_TEXT
 import type { HistoryEntry } from "@/types/history";
 import type { LogoAsset } from "@/types/logo";
 import type { QrSettings } from "@/types/qr";
-import { canvasToBlob, downloadBlob, generateQr, loadLogoFromSource } from "@/utils";
+import { canvasToBlob, downloadBlob, generateQr, loadLogoFromSource, migrateWhatsapp } from "@/utils";
 
 interface HistoryActionDeps {
   getLogo: (id: string) => LogoAsset | null;
@@ -17,7 +17,8 @@ interface HistoryActionDeps {
 /** Adapta entradas guardadas con versiones anteriores (p. ej. fondo transparente). */
 function normalizeSettings(settings: QrSettings): QrSettings {
   const validBackground = COLOR_THEMES.some((theme) => theme.id === settings.background);
-  return validBackground ? settings : { ...settings, background: BACKGROUND_MODES.white };
+  const content = migrateWhatsapp(settings.content);
+  return { ...settings, content, background: validBackground ? settings.background : BACKGROUND_MODES.white };
 }
 
 /** Abrir un código guardado para editarlo, o volver a descargarlo. */
@@ -40,7 +41,7 @@ export function useHistoryActions({
       const logo = entry.customLogo
         ? await loadLogoFromSource(entry.settings.logoId, entry.customLogo.name, entry.customLogo.src)
         : getLogo(entry.settings.logoId);
-      const { canvas } = generateQr(entry.settings, logo);
+      const { canvas } = generateQr(normalizeSettings(entry.settings), logo);
       if (!canvas) return;
       const file = entry.name + FILE_EXTENSIONS.png;
       downloadBlob(await canvasToBlob(canvas, MIME_TYPES.png), file);

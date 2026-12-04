@@ -1,12 +1,13 @@
 import { CONTENT_TYPES, PAYLOAD_FORMATS as F, WIFI_SECURITY } from "@/constants";
 import type { QrContent } from "@/types/qr";
+import { displayPhone, internationalDigits } from "./phone";
 
 function escapeWifi(value: string): string {
   return value.replace(F.wifiEscape, F.wifiEscapeReplacement);
 }
 
 function whatsappPayload(content: QrContent): string {
-  const digits = content.whatsappNumber.replace(F.nonDigits, "");
+  const digits = internationalDigits(content);
   if (!digits) return "";
   const message = content.whatsappMessage.trim();
   return `${F.whatsappBase}${digits}${message ? F.whatsappText + encodeURIComponent(message) : ""}`;
@@ -40,7 +41,7 @@ export function buildQrPayload(content: QrContent): string {
 export function summarizeContent(content: QrContent): string {
   switch (content.type) {
     case CONTENT_TYPES.whatsapp:
-      return content.whatsappNumber.trim();
+      return displayPhone(content);
     case CONTENT_TYPES.wifi:
       return content.wifiSsid.trim();
     case CONTENT_TYPES.text:

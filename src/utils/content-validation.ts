@@ -3,13 +3,15 @@ import {
   CONTENT_STATES,
   CONTENT_TYPES,
   ISSUE_CODES,
-  PAYLOAD_FORMATS,
+  COUNTRY_TEXTS,
+  PHONE_COUNTRIES,
   URL_RULES,
   URL_STATUS,
   VALIDATION_TEXTS as T,
   WIFI_SECURITY,
 } from "@/constants";
 import type { ContentField, ContentIssue, ContentValidation, FieldErrors, QrContent } from "@/types/qr";
+import { phoneDigits } from "./phone";
 import { validateUrl } from "./url";
 
 interface Issues {
@@ -39,18 +41,13 @@ function linkIssues(content: QrContent, issues: Issues) {
 }
 
 function whatsappIssues(content: QrContent, issues: Issues) {
-  const number = content.whatsappNumber.trim();
-  if (!number) {
-    issues.empty = true;
-  } else if (!R.phoneAllowed.test(number)) {
-    issues.errors.push({ field: "whatsappNumber", message: T.phoneChars });
-  } else if (!number.startsWith(R.phonePrefix)) {
-    issues.errors.push({ field: "whatsappNumber", message: T.phonePrefix });
-  } else {
-    const digits = number.replace(PAYLOAD_FORMATS.nonDigits, "").length;
-    if (digits < R.phoneMinDigits) issues.errors.push({ field: "whatsappNumber", message: T.phoneShort });
-    else if (digits > R.phoneMaxDigits) issues.errors.push({ field: "whatsappNumber", message: T.phoneLong });
-  }
+  // La máscara solo deja dígitos: basta revisar el largo del número del país.
+  const digits = phoneDigits(content.whatsappNumber).length;
+  const expected = PHONE_COUNTRIES[content.whatsappCountry].digits;
+  const country = COUNTRY_TEXTS[content.whatsappCountry];
+  if (!digits) issues.empty = true;
+  else if (digits < expected) issues.errors.push({ field: "whatsappNumber", message: T.phoneShort(country, expected) });
+  else if (digits > expected) issues.errors.push({ field: "whatsappNumber", message: T.phoneLong(country, expected) });
   if (content.whatsappMessage.trim().length > R.messageLongWarning) {
     issues.warnings.push({ field: "whatsappMessage", message: T.messageLong });
   }

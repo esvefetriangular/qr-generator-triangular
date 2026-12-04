@@ -1,6 +1,6 @@
-import { CONTENT_TEXTS } from "./texts";
+import { CONTENT_TEXTS, COUNTRY_TEXTS } from "./texts";
 import type { IconName } from "./icons";
-import type { ContentField, ContentType, QrContent, SelectOption, WifiSecurity } from "@/types/qr";
+import type { ContentField, ContentType, PhoneCountry, QrContent, SelectOption, WifiSecurity } from "@/types/qr";
 
 export const CONTENT_TYPES = {
   link: "link",
@@ -36,10 +36,31 @@ export const WIFI_SECURITY_OPTIONS: ReadonlyArray<SelectOption<WifiSecurity>> = 
   { value: WIFI_SECURITY.none, label: CONTENT_TEXTS.wifiSecurityOptions.none },
 ];
 
+/**
+ * Países del indicativo de WhatsApp (código ISO = bandera). `digits` es el largo
+ * del número nacional y `mask` su formato (@react-input/mask, "_" = dígito).
+ */
+export const PHONE_COUNTRIES = {
+  CO: { dialCode: "57", digits: 10, mask: "___ ___ __ __" },
+  DO: { dialCode: "1", digits: 10, mask: "___ ___ __ __" },
+  PA: { dialCode: "507", digits: 8, mask: "____ ____" },
+  GT: { dialCode: "502", digits: 8, mask: "____ ____" },
+} as const;
+
+export const DEFAULT_PHONE_COUNTRY = "CO" satisfies keyof typeof PHONE_COUNTRIES;
+
+/** Orden del selector: Colombia primero. */
+export const PHONE_COUNTRY_OPTIONS: ReadonlyArray<SelectOption<PhoneCountry>> = (
+  ["CO", "DO", "PA", "GT"] as const
+).map((value) => ({ value, label: COUNTRY_TEXTS[value] }));
+
+export const DIAL_PREFIX = "+";
+
 export const DEFAULT_CONTENT: QrContent = {
   type: CONTENT_TYPES.link,
   url: "https://iapropiada.com/",
-  whatsappNumber: "+57 300 000 0000",
+  whatsappCountry: DEFAULT_PHONE_COUNTRY,
+  whatsappNumber: "300 000 00 00",
   whatsappMessage: "Hola, quiero más información",
   wifiSsid: "IASAS",
   wifiPassword: "12345678",
@@ -71,6 +92,7 @@ export const FIELD_ERROR_SUFFIX = "-error";
 
 export const INPUT_IDS = {
   url: "qr-url",
+  whatsappCountry: "qr-whatsapp-country",
   whatsappNumber: "qr-whatsapp-number",
   whatsappMessage: "qr-whatsapp-message",
   wifiSsid: "qr-wifi-ssid",
@@ -97,6 +119,7 @@ export const STEPS_NAV_ID = "pasos";
 /** Control de cada campo del paso 1 (para llevar el foco al que tiene el error). */
 export const FIELD_INPUT_IDS = {
   url: INPUT_IDS.url,
+  whatsappCountry: INPUT_IDS.whatsappCountry,
   whatsappNumber: INPUT_IDS.whatsappNumber,
   whatsappMessage: INPUT_IDS.whatsappMessage,
   wifiSsid: INPUT_IDS.wifiSsid,

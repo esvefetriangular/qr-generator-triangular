@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@react-input/mask": "^2.0.4",
+    "country-flag-icons": "^1.6.20",
     "next": "^16.4.6",
     "qrcode-generator": "^2.0.4",
     "radix-ui": "^1.8.1",

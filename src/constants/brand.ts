@@ -65,3 +65,25 @@ export const MONOGRAM_STYLE = {
 
 /** Color de la barra del navegador en móviles. */
 export const THEME_COLOR = "#ffffff";
+
+/** Imagen para compartir el enlace: tamaño recomendado por Open Graph y colores de marca. */
+export const SHARE_IMAGE = {
+  size: { width: 1200, height: 630 },
+  contentType: "image/png",
+  /** Logo dentro de `public/` (se lee del disco al generar la imagen). */
+  logoFile: "public" + BRAND_ASSETS.logo,
+  logoMime: "image/svg+xml",
+  /** Ubuntu Bold (Google Fonts, Ubuntu Font Licence): ImageResponse solo acepta TTF/OTF/WOFF. */
+  titleFontFile: "assets/fonts/Ubuntu-Bold.ttf",
+  titleFontName: "Ubuntu",
+  titleFontWeight: 700,
+  /** Proporción del viewBox del logo (204 × 138,5). */
+  logoWidth: 320,
+  logoHeight: 217,
+  background: "#ffffff",
+  ink: "#141414",
+  muted: "#5c5c66",
+  /** Franja inferior con el degradado de la marca. */
+  stripe: "linear-gradient(90deg, #993399 0%, #ff3333 100%)",
+  stripeHeight: 16,
+} as const;

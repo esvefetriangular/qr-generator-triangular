@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Figtree, JetBrains_Mono, Ubuntu } from "next/font/google";
-import { LOCALE, METADATA_TEXTS, ROBOTS_METADATA, THEME_COLOR } from "@/constants";
+import { LOCALE, METADATA_TEXTS, OG_LOCALE, ROBOTS_METADATA, THEME_COLOR } from "@/constants";
 import "@/styles/main.scss";
 
 const bodyFont = Figtree({
@@ -28,6 +28,19 @@ const monoFont = JetBrains_Mono({
 export const metadata: Metadata = {
   title: METADATA_TEXTS.title,
   description: METADATA_TEXTS.description,
+  // La imagen sale de `opengraph-image.tsx`; aquí el título y el formato de la tarjeta.
+  openGraph: {
+    type: "website",
+    title: METADATA_TEXTS.title,
+    description: METADATA_TEXTS.description,
+    siteName: METADATA_TEXTS.siteName,
+    locale: OG_LOCALE,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: METADATA_TEXTS.title,
+    description: METADATA_TEXTS.description,
+  },
   // Herramienta interna: fuera de los buscadores.
   robots: ROBOTS_METADATA,
 };

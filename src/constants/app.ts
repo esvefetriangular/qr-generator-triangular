@@ -58,6 +58,8 @@ export const FONT_VARIABLES = {
 export const FONT_FALLBACK = "sans-serif";
 
 export const LOCALE = "es";
+/** Formato de idioma que pide Open Graph. */
+export const OG_LOCALE = "es_CO";
 export const DATE_LOCALE = "es-CO";
 
 export const DOM_EVENTS = {

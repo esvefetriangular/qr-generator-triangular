@@ -5,8 +5,16 @@
 
 export const METADATA_TEXTS = {
   title: "Generador de QR · Triangular",
+  siteName: "Triangular",
   description:
     "Genera códigos QR estáticos con el logo de la marca, listos para descargar e imprimir.",
+} as const;
+
+/** Imagen para compartir el enlace (Open Graph). */
+export const SHARE_IMAGE_TEXTS = {
+  alt: "Triangular · Generador de QR",
+  title: "Generador de QR",
+  subtitle: "Códigos QR con el logo de la marca, listos para imprimir o compartir.",
 } as const;
 
 export const HEADER_TEXTS = {

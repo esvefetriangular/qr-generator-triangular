@@ -27,10 +27,10 @@ export const INTRO_TEXTS = {
 export const STEPS_TEXTS = {
   aria: "Pasos",
   items: [
-    { label: "Contenido", hint: "Elige qué hará el código y escribe los datos." },
-    { label: "Logo", hint: "Escoge la marca del centro o sube otra imagen." },
-    { label: "Estilo", hint: "Forma de los puntos y fondo blanco u oscuro." },
-    { label: "Descarga", hint: "Revisa la vista previa y descarga en PNG o SVG." },
+    { label: "Contenido", hint: "Elige el tipo de destino y pega los datos." },
+    { label: "Logo", hint: "Selecciona un logo de marca o sube uno propio (Opcional)." },
+    { label: "Estilo", hint: "Personaliza la forma y el color de fondo." },
+    { label: "Descarga", hint: "Verifica el resultado y descarga tu archivo." },
   ],
   errorMark: "!",
   errorHint: "Hay un error: revisa el contenido.",
